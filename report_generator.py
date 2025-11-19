@@ -6,6 +6,7 @@ This module handles generating and exporting budget reports to text files.
 
 import os
 from datetime import datetime
+from typing import List, Optional
 
 
 class ReportGenerator:
@@ -16,27 +17,32 @@ class ReportGenerator:
     to text files with proper formatting.
     """
     
-    def __init__(self):
+    def __init__(self) -> None:
         """Initialize the ReportGenerator."""
-        self.report_directory = "data"
+        self.report_directory: str = "data"
         self._ensure_report_directory()
-    
-    def _ensure_report_directory(self):
+
+    def _ensure_report_directory(self) -> None:
         """Create the data directory if it doesn't exist."""
         if not os.path.exists(self.report_directory):
             os.makedirs(self.report_directory)
-    
-    def generate_report(self, income_manager, expense_manager, budget_calculator):
+
+    def generate_report(
+        self,
+        income_manager,  # IncomeManager type
+        expense_manager,  # ExpenseManager type
+        budget_calculator  # BudgetCalculator type
+    ) -> str:
         """
         Generate a comprehensive budget report.
-        
+
         Args:
             income_manager: IncomeManager instance
             expense_manager: ExpenseManager instance
             budget_calculator: BudgetCalculator instance
-            
+
         Returns:
-            str: Formatted report as string
+            Formatted report as string
         """
         income = income_manager.get_income()
         total_expenses = expense_manager.get_total_expenses()
@@ -150,17 +156,21 @@ class ReportGenerator:
         
         return "\n".join(report_lines)
     
-    def export_report(self, report_content, filename=None):
+    def export_report(
+        self,
+        report_content: str,
+        filename: Optional[str] = None
+    ) -> str:
         """
         Export the report to a text file.
-        
+
         Args:
-            report_content (str): The report content to save
-            filename (str): Optional custom filename
-            
+            report_content: The report content to save
+            filename: Optional custom filename
+
         Returns:
-            str: Path to the saved file
-            
+            Path to the saved file
+
         Raises:
             IOError: If file cannot be written
         """
@@ -181,17 +191,18 @@ class ReportGenerator:
         except IOError as e:
             raise IOError(f"Failed to save report: {e}")
     
-    def get_saved_reports(self):
+    def get_saved_reports(self) -> List[str]:
         """
         Get a list of all saved report files.
-        
+
         Returns:
-            list: List of report filenames
+            List of report filenames
         """
         try:
             files = []
             for filename in os.listdir(self.report_directory):
-                if filename.endswith('.txt') and filename.startswith('budget_report'):
+                if (filename.endswith('.txt') and
+                        filename.startswith('budget_report')):
                     files.append(filename)
             return sorted(files, reverse=True)  # Most recent first
         except OSError:

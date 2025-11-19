@@ -6,6 +6,7 @@ adding expenses, categorizing them, and calculating totals.
 """
 
 from collections import defaultdict
+from typing import Dict, List, Union
 
 
 class ExpenseManager:
@@ -17,31 +18,36 @@ class ExpenseManager:
         categories (list): Available expense categories
     """
     
-    def __init__(self):
+    def __init__(self) -> None:
         """Initialize the ExpenseManager with empty expenses and default categories."""
-        self.expenses = defaultdict(list)
-        self.categories = [
+        self.expenses: Dict[str, List[Dict[str, Union[float, str]]]] = defaultdict(list)
+        self.categories: List[str] = [
             "Food",
-            "Transport", 
+            "Transport",
             "Bills",
             "Entertainment",
             "Healthcare",
             "Shopping",
             "Miscellaneous"
         ]
-    
-    def add_expense(self, category, amount, description=""):
+
+    def add_expense(
+        self,
+        category: str,
+        amount: Union[float, str],
+        description: str = ""
+    ) -> bool:
         """
         Add an expense to the specified category.
-        
+
         Args:
-            category (str): The expense category
-            amount (float): The expense amount
-            description (str): Optional description of the expense
-            
+            category: The expense category
+            amount: The expense amount (numeric or string)
+            description: Optional description of the expense
+
         Returns:
-            bool: True if expense was added successfully
-            
+            True if expense was added successfully
+
         Raises:
             ValueError: If amount is negative or category is invalid
         """
@@ -63,67 +69,68 @@ class ExpenseManager:
         except (ValueError, TypeError) as e:
             raise ValueError(f"Invalid expense: {e}")
     
-    def get_category_total(self, category):
+    def get_category_total(self, category: str) -> float:
         """
         Get the total amount spent in a specific category.
-        
+
         Args:
-            category (str): The expense category
-            
+            category: The expense category
+
         Returns:
-            float: Total amount spent in the category
+            Total amount spent in the category
         """
         if category not in self.expenses:
             return 0.0
         return sum(expense["amount"] for expense in self.expenses[category])
-    
-    def get_total_expenses(self):
+
+    def get_total_expenses(self) -> float:
         """
         Calculate the total of all expenses across all categories.
-        
+
         Returns:
-            float: Total amount of all expenses
+            Total amount of all expenses
         """
         total = 0.0
         for category in self.expenses:
             total += self.get_category_total(category)
         return total
-    
-    def get_expenses_by_category(self):
+
+    def get_expenses_by_category(self) -> Dict[str, List[Dict[str, Union[float, str]]]]:
         """
         Get all expenses organized by category.
-        
+
         Returns:
-            dict: Dictionary with categories as keys and expense lists as values
+            Dictionary with categories as keys and expense lists as values
         """
         return dict(self.expenses)
-    
-    def get_categories(self):
+
+    def get_categories(self) -> List[str]:
         """
         Get the list of available expense categories.
-        
+
         Returns:
-            list: List of expense categories
+            List of expense categories
         """
         return self.categories.copy()
-    
-    def clear_expenses(self):
+
+    def clear_expenses(self) -> None:
         """Clear all expenses from all categories."""
         self.expenses.clear()
-    
-    def remove_expense(self, category, index):
+
+    def remove_expense(self, category: str, index: int) -> bool:
         """
         Remove a specific expense from a category.
-        
+
         Args:
-            category (str): The expense category
-            index (int): Index of the expense to remove
-            
+            category: The expense category
+            index: Index of the expense to remove
+
         Returns:
-            bool: True if expense was removed successfully, False otherwise
+            True if expense was removed successfully, False otherwise
         """
         try:
-            if category in self.expenses and 0 <= index < len(self.expenses[category]):
+            if (category in self.expenses and
+                    0 <= index < len(self.expenses[category])):
                 self.expenses[category].pop(index)
                 return True
             return False

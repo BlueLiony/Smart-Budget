@@ -5,16 +5,22 @@ This module contains the modern GUI implementation using tkinter,
 providing a sleek, contemporary interface for budget management.
 """
 
+import math
 import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
-import math
-from income_manager import IncomeManager
-from expense_manager import ExpenseManager
+from typing import Any, Dict, List, Optional, Tuple
+
 from budget_calculator import BudgetCalculator
+from expense_manager import ExpenseManager
+from income_manager import IncomeManager
 from report_generator import ReportGenerator
 
 
-def get_font(family="Segoe UI", size=10, weight="normal"):
+def get_font(
+    family: str = "Segoe UI",
+    size: int = 10,
+    weight: str = "normal"
+) -> Tuple:
     """Get font with fallback for compatibility."""
     # Simple fallback approach to avoid testing issues
     fallback_fonts = [
@@ -36,9 +42,19 @@ def get_font(family="Segoe UI", size=10, weight="normal"):
 
 class ModernButton(tk.Canvas):
     """Modern button widget with hover effects and gradients."""
-    
-    def __init__(self, parent, text, command=None, bg_color="#4A90E2", hover_color="#357ABD", 
-                 text_color="white", font=None, width=120, height=35):
+
+    def __init__(
+        self,
+        parent: tk.Widget,
+        text: str,
+        command: Optional[callable] = None,
+        bg_color: str = "#4A90E2",
+        hover_color: str = "#357ABD",
+        text_color: str = "white",
+        font: Optional[Tuple] = None,
+        width: int = 120,
+        height: int = 35
+    ) -> None:
         if font is None:
             font = get_font("Segoe UI", 10, "bold")
         super().__init__(parent, width=width, height=height, highlightthickness=0, 
@@ -103,8 +119,14 @@ class ModernButton(tk.Canvas):
 
 class ModernEntry(tk.Frame):
     """Modern entry widget with floating label and focus effects."""
-    
-    def __init__(self, parent, placeholder="", colors=None, **kwargs):
+
+    def __init__(
+        self,
+        parent: tk.Widget,
+        placeholder: str = "",
+        colors: Optional[Dict[str, str]] = None,
+        **kwargs
+    ) -> None:
         # Get colors from parent or use defaults
         if colors is None:
             colors = {
@@ -265,13 +287,19 @@ class ExpenseGraphWidget(tk.Canvas):
         # Draw legend
         self.draw_legend()
     
-    def draw_pie_chart(self, animation_progress):
-        """Draw an animated pie chart for expense categories."""
+    def draw_pie_chart(self, animation_progress: float) -> None:
+        """
+        Draw an animated pie chart for expense categories.
+
+        Args:
+            animation_progress: Animation progress from 0.0 to 1.0
+        """
+        # Calculate chart center and radius
         center_x = self.width // 2
         center_y = self.height // 2 - 20
         radius = min(self.chart_width, self.chart_height) // 3
-        
-        # Calculate angles
+
+        # Calculate total amount for percentage calculations
         total_amount = sum(self.expense_data.values())
         if total_amount == 0:
             return
@@ -284,19 +312,21 @@ class ExpenseGraphWidget(tk.Canvas):
         
         start_angle = 0
         color_index = 0
-        
+
+        # Iterate through each expense category to draw pie slices
         for category, amount in self.expense_data.items():
             if amount <= 0:
                 continue
-                
-            # Calculate slice angle
+
+            # Calculate slice angle as a percentage of 360 degrees,
+            # adjusted by animation progress for smooth animation
             slice_angle = (amount / total_amount) * 360 * animation_progress
-            
+
             if slice_angle > 0:
-                # Draw pie slice
+                # Select color for this category (cycles through color list)
                 color = category_colors[color_index % len(category_colors)]
-                
-                # Create arc
+
+                # Calculate bounding box coordinates for the arc
                 x1 = center_x - radius
                 y1 = center_y - radius
                 x2 = center_x + radius
@@ -419,15 +449,15 @@ class ExpenseGraphWidget(tk.Canvas):
 class SmartBudgetUI:
     """
     Modern GUI class for the SmartBudget application.
-    
+
     Features a contemporary design with advanced styling, animations,
     and modern UI patterns for an exceptional user experience.
     """
-    
-    def __init__(self, root):
+
+    def __init__(self, root: tk.Tk) -> None:
         """
         Initialize the modern SmartBudget GUI.
-        
+
         Args:
             root: tkinter.Tk main window
         """

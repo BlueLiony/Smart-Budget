@@ -1,0 +1,18 @@
+# SmartBudget - Requirements
+# Python 3.6+ required
+
+# Note: This application uses only Python standard library modules
+# No external dependencies required
+
+# Standard library modules used:
+# - tkinter (GUI framework - included with Python)
+# - collections (defaultdict)
+# - datetime
+# - os
+# - sys
+
+# Development dependencies (optional)
+# mypy>=1.0.0  # Type checking
+# pylint>=2.15.0  # Code linting
+# black>=22.0.0  # Code formatting
+# pytest>=7.0.0  # Testing framework

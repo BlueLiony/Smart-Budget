@@ -5,6 +5,8 @@ This module handles all income-related operations including
 setting monthly income and validation.
 """
 
+from typing import Union
+
 
 class IncomeManager:
     """
@@ -14,20 +16,20 @@ class IncomeManager:
         monthly_income (float): The user's monthly income amount
     """
     
-    def __init__(self):
+    def __init__(self) -> None:
         """Initialize the IncomeManager with zero income."""
-        self.monthly_income = 0.0
-    
-    def set_income(self, amount):
+        self.monthly_income: float = 0.0
+
+    def set_income(self, amount: Union[float, str]) -> bool:
         """
         Set the monthly income amount.
-        
+
         Args:
-            amount (float): The monthly income amount
-            
+            amount: The monthly income amount (numeric or string)
+
         Returns:
-            bool: True if income was set successfully, False otherwise
-            
+            True if income was set successfully
+
         Raises:
             ValueError: If amount is negative or not a valid number
         """
@@ -40,24 +42,24 @@ class IncomeManager:
         except (ValueError, TypeError) as e:
             raise ValueError(f"Invalid income amount: {e}")
     
-    def get_income(self):
+    def get_income(self) -> float:
         """
         Get the current monthly income.
-        
+
         Returns:
-            float: The current monthly income amount
+            The current monthly income amount
         """
         return self.monthly_income
-    
-    def has_income_set(self):
+
+    def has_income_set(self) -> bool:
         """
         Check if income has been set.
-        
+
         Returns:
-            bool: True if income is greater than 0, False otherwise
+            True if income is greater than 0, False otherwise
         """
         return self.monthly_income > 0
-    
-    def reset_income(self):
+
+    def reset_income(self) -> None:
         """Reset the income to zero."""
         self.monthly_income = 0.0

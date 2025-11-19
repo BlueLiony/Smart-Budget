@@ -11,15 +11,17 @@ Version: 1.0
 import sys
 import tkinter as tk
 from tkinter import messagebox
+from typing import Optional
+
 from ui import SmartBudgetUI
 
 
-def check_dependencies():
+def check_dependencies() -> bool:
     """
     Check if all required dependencies are available.
-    
+
     Returns:
-        bool: True if all dependencies are available, False otherwise
+        True if all dependencies are available, False otherwise
     """
     try:
         # Check tkinter availability
@@ -37,11 +39,14 @@ def check_dependencies():
         return False
 
 
-def main():
+def main() -> int:
     """
     Main entry point for the SmartBudget application.
-    
+
     Initializes the GUI and starts the application event loop.
+
+    Returns:
+        Exit code (0 for success, 1 for failure)
     """
     try:
         # Check dependencies
@@ -89,15 +94,17 @@ def main():
     except Exception as e:
         error_msg = f"Failed to start SmartBudget application: {e}"
         print(error_msg)
-        
+
         # Try to show error in GUI if possible
         try:
-            root = tk.Tk()
-            root.withdraw()  # Hide the main window
+            error_root = tk.Tk()
+            error_root.withdraw()  # Hide the main window
             messagebox.showerror("SmartBudget Error", error_msg)
-        except:
-            pass  # If GUI fails, error was already printed
-        
+            error_root.destroy()
+        except (tk.TclError, Exception):
+            # If GUI fails, error was already printed to console
+            pass
+
         return 1
 
 
